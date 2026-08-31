@@ -1,8 +1,8 @@
 function _fzf-kill --description "Search and kill selected processes"
     set -f uid (id -u)
-    set -f pids (ps -F -u $uid \
+    set -f pids (ps -U $uid -o user,pid,ppid,tty,time,args \
         | fzf --multi --layout=reverse \
-        --bind="ctrl-r:reload(ps -F -u $uid)" \
+        --bind="ctrl-r:reload(ps -U $uid -o user,pid,ppid,tty,time,args)" \
         --header="Press CTRL-R to reload" \
         --header-lines=1 \
         | awk '{print $2}')
