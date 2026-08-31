@@ -34,5 +34,6 @@ function _fzf-uninstall --on-event fzf_uninstall
     for mode in default insert
         _fzf-fish-erase-bindings $mode
     end
-    functions --erase (functions --all | string match "_fzf-kill-*")
+    functions --erase _fzf-backward-cd _fzf-git-branches _fzf-git-hashes _fzf-git-tags \
+        _fzf-jj-revs _fzf-kill _fzf-fish-key-bindings _fzf-uninstall
 end
