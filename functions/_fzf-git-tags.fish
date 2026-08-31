@@ -9,7 +9,7 @@ function _fzf-git-tags --description "Search for git tags"
             set -f tag (string split --field 1 ' ' $line)
             set -f --append tags $tag
         end
-        commandline --current-token --replace (string join ' ' $tags)
+        commandline --current-token --replace (string join ' ' (string escape -- $tags))
     end
 
     commandline --function repaint

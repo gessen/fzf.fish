@@ -12,7 +12,7 @@ function _fzf-git-branches --description "Search for git branches"
             set -f branch (string split --field 1 " " $line)
             set -f --append branches $branch
         end
-        commandline --current-token --replace (string join " " $branches)
+        commandline --current-token --replace (string join " " (string escape -- $branches))
     end
 
     commandline --function repaint
