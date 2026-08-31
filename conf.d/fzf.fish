@@ -20,6 +20,7 @@ function _fzf-fish-key-bindings --on-variable fish_key_bindings
         set modes insert default
     end
 
+    _fzf-fish-erase-bindings $modes[2]
     bind --mode $modes[1] ctrl-x,ctrl-k _fzf-kill
     bind --mode $modes[1] ctrl-g,ctrl-b _fzf-git-branches
     bind --mode $modes[1] ctrl-g,ctrl-l _fzf-git-hashes
@@ -35,5 +36,5 @@ function _fzf-uninstall --on-event fzf_uninstall
         _fzf-fish-erase-bindings $mode
     end
     functions --erase _fzf-backward-cd _fzf-git-branches _fzf-git-hashes _fzf-git-tags \
-        _fzf-jj-revs _fzf-kill _fzf-fish-key-bindings _fzf-uninstall
+        _fzf-jj-revs _fzf-kill _fzf-fish-erase-bindings _fzf-fish-key-bindings _fzf-uninstall
 end
