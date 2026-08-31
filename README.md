@@ -4,6 +4,8 @@ Integration of [fzf](https://github.com/junegunn/fzf) with fish shell.
 
 ## Installation
 
+Requires fish 4 or later.
+
 1. Install [fzf](https://github.com/junegunn/fzf) by following its [installation instruction](https://github.com/junegunn/fzf#installation).
 2. Copy content of `conf.d` and `functions` directories to your `~/.config/fish`.
 
