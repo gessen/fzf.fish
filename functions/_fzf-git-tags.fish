@@ -1,6 +1,6 @@
 function _fzf-git-tags --description "Search for git tags"
     git rev-parse HEAD &>/dev/null; or return
-    set -f lines (git tag \
+    set -f lines (git tag --no-column \
         | fzf --reverse --tac --multi --preview-window 66% \
         --preview='git log --oneline --date=short --color=always {1}')
 
