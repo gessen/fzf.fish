@@ -5,7 +5,7 @@ function _fzf-git-branches --description "Search for git branches"
         --header="Local branches" \
         --bind='alt-a:change-header(All branches)+reload(git branch --format="%(refname:short)" --all)' \
         --bind='alt-s:change-header(Local branches)+reload(git branch --format="%(refname:short)")' \
-        --preview="git log --oneline --date=short --color=always {1}")
+        --preview="git log --oneline --date=short --color=always {1} --")
 
     if test $status -eq 0
         for line in $lines
