@@ -5,7 +5,7 @@ function _fzf-backward-cd --description "Change directory to an ancestor"
         set parent (path dirname $parent)
         echo $parent
     end | fzf --layout=reverse --select-1 --exit-0 \
-        --preview='tree -C {} | head -200'
+        --preview='tree -C -L 3 {} | head -200'
     )
 
     if test -n "$dir"
